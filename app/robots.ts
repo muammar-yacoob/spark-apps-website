@@ -20,9 +20,11 @@ export default function robots(): MetadataRoute.Robots {
       // AI training crawlers
       { userAgent: 'GPTBot', allow: '/' },
       { userAgent: 'anthropic-ai', allow: '/' },
+      // Common Crawl: the corpus many smaller AI products and RAG pipelines
+      // retrieve from, so blocking it costs reach and protects nothing.
+      { userAgent: 'CCBot', allow: '/' },
       // Block low-value scrapers
       { userAgent: 'Bytespider', disallow: '/' },
-      { userAgent: 'CCBot', disallow: '/' },
     ],
     sitemap: `${base}/sitemap.xml`,
   };
