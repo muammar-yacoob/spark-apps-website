@@ -67,7 +67,8 @@ These statements must appear in:
 - [ ] AI crawler management - distinguish retrieval vs training:
   - **Retrieval crawlers** (always allow - these cite you in search): OAI-SearchBot, ChatGPT-User, PerplexityBot, Google-Extended, Applebot-Extended, ClaudeBot
   - **Training crawlers** (allow for discoverability, or block if concerned about IP): GPTBot, anthropic-ai
-  - **Block low-value scrapers:** Bytespider, CCBot
+  - **Common Crawl** (CCBot - allow): the corpus many smaller AI products and RAG pipelines retrieve from, so blocking it costs reach and protects nothing
+  - **Block low-value scrapers:** Bytespider
   - Decision: allowing training crawlers increases the chance AI models "know" your product. Blocking protects content from being used in training. This is a business decision - document it
 
 ### 2.4 JSON-LD structured data [ROI: high]

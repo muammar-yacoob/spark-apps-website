@@ -44,11 +44,14 @@ Allow: /
 User-agent: anthropic-ai
 Allow: /
 
+# --- Common Crawl ---
+# The corpus many smaller AI products and RAG pipelines retrieve from, so
+# blocking it costs reach and protects nothing.
+User-agent: CCBot
+Allow: /
+
 # --- Block low-value scrapers ---
 User-agent: Bytespider
-Disallow: /
-
-User-agent: CCBot
 Disallow: /
 
 Sitemap: https://{domain}/sitemap.xml
