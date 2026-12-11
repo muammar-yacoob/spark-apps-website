@@ -1,4 +1,5 @@
 import { appHomepage, sparkApps } from '@/lib/data/apps';
+import { allGameProducts, gameCategories, gameProductHref } from '@/lib/data/games';
 import { seoConfig } from '@/lib/seo/config';
 
 export function GET() {
@@ -18,6 +19,19 @@ export function GET() {
     })
     .join('\n');
 
+  /* The games and Unity/Blender back-catalogue under /gaming. Listed because
+     it is part of what this studio has shipped, and separately from the apps
+     because it is a closed catalogue on third-party storefronts, not products
+     being sold here. */
+  const gameLines = gameCategories
+    .map(
+      (category) =>
+        `### ${category.name}\n\n${category.items
+          .map((item) => `- **${item.name}**, ${item.description} ${gameProductHref(item)}`)
+          .join('\n')}`
+    )
+    .join('\n\n');
+
   const body = `# ${name}
 
 > ${description}
@@ -33,6 +47,12 @@ ${repoLine}
 ## Apps
 
 ${appLines}
+
+## Games & Game Dev Tools
+
+${allGameProducts().length} games and Unity/Blender developer tools, the pre-2026 back-catalogue, at ${url}/gaming. Each one lives on its own storefront.
+
+${gameLines}
 
 ## Pricing
 
