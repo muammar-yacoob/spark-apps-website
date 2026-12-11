@@ -1,16 +1,21 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { SessionProvider, useSession } from 'next-auth/react';
 
-function ErrorContent({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
-  const { status } = useSession();
+/**
+ * There is no account to go back to, so the way out is the catalogue. This
+ * used to read the session to choose between "Go to dashboard" and "Sign in",
+ * which cost a session fetch on every error render and pointed at two things
+ * this site no longer has.
+ */
+export default function ErrorPage({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
   const router = useRouter();
-
-  const cta =
-    status === 'authenticated'
-      ? { label: 'Go to dashboard', onClick: () => router.push('/dashboard') }
-      : { label: 'Sign in', onClick: () => router.push('/?login=true') };
 
   return (
     <div className="min-h-screen bg-black flex flex-col items-center justify-center p-6">
@@ -28,10 +33,10 @@ function ErrorContent({ error, reset }: { error: Error & { digest?: string }; re
       <div className="flex items-center gap-3 mt-8">
         <button
           type="button"
-          onClick={cta.onClick}
+          onClick={() => router.push('/')}
           className="px-6 py-2.5 bg-white text-black font-medium rounded-lg text-sm hover:bg-gray-200 transition-colors"
         >
-          {cta.label}
+          Back to apps
         </button>
         <button
           type="button"
@@ -42,19 +47,5 @@ function ErrorContent({ error, reset }: { error: Error & { digest?: string }; re
         </button>
       </div>
     </div>
-  );
-}
-
-export default function ErrorPage({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
-  return (
-    <SessionProvider>
-      <ErrorContent error={error} reset={reset} />
-    </SessionProvider>
   );
 }

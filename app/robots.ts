@@ -10,10 +10,10 @@ import { SITE_URL } from '@/lib/config/site';
  * every other one (RFC 9309, and Google's own documentation says the same).
  * So the named AI groups below used to carry `Allow: /` and nothing else,
  * which did not inherit these three lines: every answer engine named here was
- * being invited into /api/ and /dashboard/ while the generic `*` group it
+ * being invited into /api/ and /error while the generic `*` group it
  * never reads was the only thing refusing them.
  */
-const DISALLOW = ['/dashboard/', '/api/', '/error'];
+const DISALLOW = ['/api/', '/error'];
 
 const AI_AGENTS = [
   // AI retrieval crawlers (search/citation)
