@@ -28,13 +28,6 @@ export const ROUTE_ITEMS: QuickSearchItem[] = [
 		hint: "/contact",
 	},
 	{
-		id: "dashboard",
-		title: "Dashboard",
-		href: "/dashboard",
-		group: "Pages",
-		hint: "/dashboard",
-	},
-	{
 		id: "privacy",
 		title: "Privacy",
 		href: "/privacy",

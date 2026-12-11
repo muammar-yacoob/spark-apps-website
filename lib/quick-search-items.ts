@@ -33,10 +33,6 @@ const OVERRIDES: QuickSearchOverride[] = [
     href: '/contact',
     keywords: ['email', 'support', 'help', 'reach', 'message', 'feedback'],
   },
-  {
-    href: '/dashboard',
-    keywords: ['admin', 'stats', 'analytics', 'sign in', 'login'],
-  },
   /*
    * The games back-catalogue. Nobody types "gaming" looking for it; they type
    * the storefront or the engine, so those are the keywords that have to hit.

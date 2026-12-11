@@ -26,7 +26,6 @@ describe('robots', () => {
     expect(groups.length).toBeGreaterThan(1);
     const expected = groups[0]?.disallow;
     expect(expected).toContain('/api/');
-    expect(expected).toContain('/dashboard/');
     for (const group of groups) {
       expect(group.disallow, String(group.userAgent)).toEqual(expected);
     }
