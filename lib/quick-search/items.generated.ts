@@ -112,4 +112,28 @@ export const ROUTE_ITEMS: QuickSearchItem[] = [
 		keywords: ["apps", "textpert"],
 		hint: "/apps/textpert/privacy",
 	},
+	{
+		id: "gaming",
+		title: "Gaming",
+		href: "/gaming",
+		group: "Gaming",
+		keywords: ["index", "overview"],
+		hint: "/gaming",
+	},
+	{
+		id: "gaming-careers",
+		title: "Careers",
+		href: "/gaming/careers",
+		group: "Gaming",
+		keywords: ["gaming"],
+		hint: "/gaming/careers",
+	},
+	{
+		id: "gaming-team",
+		title: "Team",
+		href: "/gaming/team",
+		group: "Gaming",
+		keywords: ["gaming"],
+		hint: "/gaming/team",
+	},
 ];

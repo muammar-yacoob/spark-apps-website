@@ -28,6 +28,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base, lastModified: now, changeFrequency: 'weekly', priority: 1 },
     ...privacy,
     { url: `${base}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    /* The games and game-dev back-catalogue, which had its own domain until
+       spark-games.co.uk was retired. Real pages of ours, so they are crawled
+       here; the individual products still live on third-party storefronts and
+       have no page of their own, exactly as the apps above do not. */
+    { url: `${base}/gaming`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/gaming/team`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    {
+      url: `${base}/gaming/careers`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.6,
+    },
     { url: `${base}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${base}/privacy`, lastModified: now, changeFrequency: 'monthly', priority: 0.3 },
     { url: `${base}/terms`, lastModified: now, changeFrequency: 'monthly', priority: 0.3 },
