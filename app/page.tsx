@@ -80,14 +80,13 @@ export default function Home() {
             <Link href="/contact" className="hidden sm:inline hover:text-white transition-colors">
               Contact
             </Link>
-            {/* The Unity and game-dev back-catalogue is not listed here; it keeps
-                its own site. Linked so the two halves of the brand stay connected. */}
-            <a
-              href="https://spark-games.co.uk"
-              className="hidden md:inline hover:text-white transition-colors"
-            >
-              Games ↗
-            </a>
+            {/* The Unity and game-dev back-catalogue, which used to be its own
+                site at spark-games.co.uk. It lives under /gaming now, with its
+                own palette and its own catalogue, and is not mixed into the
+                grid below. */}
+            <Link href="/gaming" className="hidden md:inline hover:text-white transition-colors">
+              Gaming
+            </Link>
             <SocialShareButton size={16} {...SHARE_CONFIG} />
           </div>
         </div>
@@ -232,6 +231,10 @@ export default function Home() {
             <div className="flex items-center justify-center gap-6 text-sm text-gray-500">
               <Link href="/about" className="hover:text-gray-400 transition-colors">
                 About
+              </Link>
+              <span>·</span>
+              <Link href="/gaming" className="hover:text-gray-400 transition-colors">
+                Gaming
               </Link>
               <span>·</span>
               <Link href="/privacy" className="hover:text-gray-400 transition-colors">

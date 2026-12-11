@@ -37,6 +37,25 @@ const OVERRIDES: QuickSearchOverride[] = [
     href: '/dashboard',
     keywords: ['admin', 'stats', 'analytics', 'sign in', 'login'],
   },
+  /*
+   * The games back-catalogue. Nobody types "gaming" looking for it; they type
+   * the storefront or the engine, so those are the keywords that have to hit.
+   */
+  {
+    href: '/gaming',
+    title: 'Games & Game Dev Tools',
+    keywords: ['games', 'unity', 'blender', 'asset store', 'itch', 'spark games', 'game dev', '3d'],
+  },
+  {
+    href: '/gaming/team',
+    title: 'Spark Games Team',
+    keywords: ['team', 'people', 'crew', 'who works here', 'roster'],
+  },
+  {
+    href: '/gaming/careers',
+    title: 'Careers at Spark Games',
+    keywords: ['jobs', 'hiring', 'vacancies', 'internship', 'apply', 'positions', 'work with us'],
+  },
   {
     href: '/privacy',
     title: 'Privacy Policy',

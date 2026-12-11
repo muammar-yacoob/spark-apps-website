@@ -1,0 +1,474 @@
+/*
+ * The Spark Games look, kept intact: cyan (#9bf1ff) accents, the lifting
+ * cards, the pulsing avatar glow, the typewriter quote and the "NEW OPENING"
+ * corner ribbon.
+ *
+ * A CSS module rather than additions to globals.css on purpose. Everything in
+ * here is scoped to this section, so the rest of the site keeps its blue
+ * (#68b0f5) palette and nothing in /gaming can leak out. Delete this folder
+ * and the section is gone with no residue.
+ */
+
+.section {
+  /* The one place the accent is defined; every rule below reads it. */
+  --game-accent: #9bf1ff;
+  --game-accent-soft: rgba(155, 241, 255, 0.1);
+  --game-accent-line: rgba(155, 241, 255, 0.2);
+}
+
+/* ─────────────────────────── product cards ─────────────────────────── */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--game-accent-line);
+  box-shadow: 0 8px 32px rgba(155, 241, 255, 0.1);
+}
+
+.cardImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .cardImage {
+  transform: scale(1.02);
+}
+
+.cardTitle {
+  color: #ffffff;
+  font-size: 1.3em;
+  font-weight: 600;
+}
+
+.cardBody {
+  color: #a1a1a1;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+/* ─────────────────────────── link pills ─────────────────────────── */
+
+.linkPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--game-accent-line);
+  border-radius: 6px;
+  background: var(--game-accent-soft);
+  color: var(--game-accent);
+  font-size: 0.85em;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.linkPill:hover {
+  background: rgba(155, 241, 255, 0.2);
+  border-color: rgba(155, 241, 255, 0.4);
+  transform: scale(1.02);
+}
+
+/* ─────────────────────────── team cards ─────────────────────────── */
+
+.member {
+  position: relative;
+  overflow: visible;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  text-align: center;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.member:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(155, 241, 255, 0.3);
+  box-shadow: 0 8px 24px rgba(155, 241, 255, 0.2);
+}
+
+.avatarWrapper {
+  position: relative;
+  display: inline-block;
+  width: 100px;
+  height: 100px;
+  margin-bottom: 16px;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  border: 3px solid var(--game-accent);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(155, 241, 255, 0.3);
+}
+
+.avatarGlow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 120px;
+  height: 120px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    transparent 40%,
+    rgba(155, 241, 255, 0.2) 50%,
+    transparent 60%
+  );
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 1;
+  }
+}
+
+.memberName {
+  color: #ffffff;
+  font-size: 1.2em;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.memberRole {
+  color: #00ffff;
+  font-size: 1.1em;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  transition:
+    transform 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+.member:hover .memberRole {
+  transform: scale(1.1);
+  text-shadow:
+    0 0 20px rgba(0, 255, 255, 0.8),
+    0 0 30px rgba(0, 255, 255, 0.6),
+    0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.memberQuote {
+  position: relative;
+  min-height: 2.8em;
+  margin: 12px 0;
+  color: #e0e0e0;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.memberQuote::before,
+.memberQuote::after {
+  content: '"';
+  position: absolute;
+  color: var(--game-accent);
+  font-size: 1.2em;
+  opacity: 0.5;
+}
+
+.memberQuote::before {
+  top: -5px;
+  left: -15px;
+}
+
+.memberQuote::after {
+  right: -15px;
+  bottom: -5px;
+}
+
+/* The caret only exists while characters are still arriving. */
+.typing {
+  border-right: 2px solid var(--game-accent);
+  animation: caretBlink 0.8s step-end infinite;
+}
+
+@keyframes caretBlink {
+  0%,
+  50% {
+    border-color: var(--game-accent);
+  }
+  51%,
+  100% {
+    border-color: transparent;
+  }
+}
+
+.memberShow {
+  color: #a1a1a1;
+  font-size: 0.85em;
+}
+
+.skillTag {
+  padding: 3px 8px;
+  border: 1px solid var(--game-accent-line);
+  border-radius: 6px;
+  background: var(--game-accent-soft);
+  color: var(--game-accent);
+  font-size: 0.8em;
+}
+
+/* ─────────────────────────── vacancy ribbon ─────────────────────────── */
+
+.ribbon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  width: 150px;
+  height: 150px;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 0 12px 0 0;
+}
+
+.ribbon::before {
+  content: "NEW OPENING";
+  position: absolute;
+  top: 30px;
+  right: -40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 40px;
+  padding: 10px 24px;
+  transform: rotate(45deg);
+  background: #ff6b6b;
+  color: #ffffff;
+  font-family: "Comic Sans MS", "Trebuchet MS", cursive;
+  font-size: 0.65em;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow:
+    -1px -1px 0 rgba(0, 0, 0, 0.3),
+    1px -1px 0 rgba(0, 0, 0, 0.3),
+    -1px 1px 0 rgba(0, 0, 0, 0.3),
+    1px 1px 0 rgba(0, 0, 0, 0.3);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.6),
+    0 4px 10px rgba(0, 0, 0, 0.8),
+    0 -4px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* ─────────────────────────── apply button ─────────────────────────── */
+
+.applyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 6px;
+  background: #00d4ff;
+  color: #000000;
+  font-size: 0.9em;
+  font-weight: 600;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.applyButton:hover:not(:disabled) {
+  background: var(--game-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(155, 241, 255, 0.4);
+}
+
+.applyButton:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.applyButton:disabled {
+  background: rgba(255, 255, 255, 0.12);
+  color: #8a8a8a;
+  cursor: not-allowed;
+}
+
+/* ─────────────────────────── hiring pill ─────────────────────────── */
+
+.hiringPill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 280px;
+  padding: 12px 20px;
+  border: 1px solid rgba(155, 241, 255, 0.4);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(155, 241, 255, 0.95), rgba(92, 200, 217, 0.95));
+  color: #000000;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(155, 241, 255, 0.3);
+  backdrop-filter: blur(8px);
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hiringPill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(155, 241, 255, 0.4);
+}
+
+.hiringDot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #000000;
+  animation: dotPulse 2s infinite;
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+}
+
+/* ─────────────────────────── job listing ─────────────────────────── */
+
+.jobListing {
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.jobListing:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(155, 241, 255, 0.3);
+  box-shadow: 0 8px 24px rgba(155, 241, 255, 0.15);
+}
+
+.jobTitle {
+  color: var(--game-accent);
+  font-size: 1.5em;
+}
+
+/* "▸" bullets for requirements, "✓" for benefits, as the old page had. */
+.bulletList li {
+  position: relative;
+  padding: 5px 0 5px 20px;
+  color: #e0e0e0;
+}
+
+.bulletList li::before {
+  content: "\25B8";
+  position: absolute;
+  left: 0;
+  color: var(--game-accent);
+}
+
+.checkList li {
+  position: relative;
+  padding: 8px 0 8px 24px;
+  color: #e0e0e0;
+}
+
+.checkList li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  color: #4caf50;
+  font-weight: bold;
+}
+
+/* ─────────────────────────── apply form ─────────────────────────── */
+
+.field {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-size: 0.9em;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.field::placeholder {
+  color: #7d7d7d;
+}
+
+.field:focus {
+  border-color: rgba(155, 241, 255, 0.5);
+  background: rgba(155, 241, 255, 0.05);
+  outline: none;
+}
+
+.field option {
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+/* Someone who asked for less motion gets the layout, not the movement. */
+@media (prefers-reduced-motion: reduce) {
+  .avatarGlow,
+  .hiringDot,
+  .typing {
+    animation: none;
+  }
+
+  .card,
+  .member,
+  .jobListing,
+  .applyButton,
+  .hiringPill,
+  .cardImage,
+  .memberRole,
+  .linkPill {
+    transition: none;
+  }
+}
