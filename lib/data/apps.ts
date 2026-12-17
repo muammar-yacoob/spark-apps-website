@@ -213,10 +213,9 @@ export const sparkApps: SparkApp[] = [
     ],
   },
   {
-    // Live on the Chrome Web Store since 2025. The AI reading of dates landed
-    // in 1.1.0; until that version clears store review the listing still
-    // serves the deterministic 1.0.0, so the description below describes what
-    // is actually installable rather than what the repo now does.
+    // The Chrome Web Store listing (jphgemnlnggiimgclghleogeiigpchji) serves an
+    // empty page as of 2026-12-17, so the card links to the repo until it is
+    // live again. Re-add the Chrome link once the listing shows the extension.
     id: 'calendify',
     demoVideo: 'DnWywDT0na8',
     name: 'Calendify',
@@ -226,11 +225,6 @@ export const sparkApps: SparkApp[] = [
     icon: '/imgs/apps/calendify.png',
     tags: ['Chrome Extension', 'Tools'],
     links: [
-      {
-        label: 'Chrome',
-        url: 'https://chromewebstore.google.com/detail/calendify/jphgemnlnggiimgclghleogeiigpchji',
-        type: 'chrome',
-      },
       { label: 'GitHub', url: 'https://github.com/muammar-yacoob/Calendify', type: 'github' },
       { label: 'Privacy', url: '/apps/calendify/privacy', type: 'website' },
     ],
