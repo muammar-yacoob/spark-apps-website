@@ -7,7 +7,7 @@ export function GET() {
   <Description>Search ${SITE_NAME}</Description>
   <InputEncoding>UTF-8</InputEncoding>
   <Url type="text/html" template="${SITE_URL}/?q={searchTerms}"/>
-  <Image width="16" height="16" type="image/x-icon">${SITE_URL}/favicon.ico</Image>
+  <Image width="16" height="16" type="image/png">${SITE_URL}/api/mark/head?s=16</Image>
 </OpenSearchDescription>`;
 
   return new Response(body, {

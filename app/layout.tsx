@@ -12,6 +12,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   manifest: '/manifest.json',
+  // The seasonal mark: the route composites the month's hat onto the bare
+  // master, so the tab icon follows the calendar. See lib/mascot-mark.ts.
+  icons: {
+    icon: '/api/mark/head',
+    shortcut: '/api/mark/head',
+    apple: '/api/mark/head?s=180',
+  },
   title: {
     default: `${SITE_NAME} - ${seoConfig.tagline}`,
     template: `%s | ${SITE_NAME}`,
@@ -76,7 +83,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="/opensearch.xml"
           title={SITE_NAME}
         />
-        <link rel="apple-touch-icon" href="/favicon.png" />
       </head>
       <body>
         <JsonLd />

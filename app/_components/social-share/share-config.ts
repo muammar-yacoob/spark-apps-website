@@ -5,7 +5,7 @@ import type { SocialShareConfig } from './SocialShareButton';
 export const SHARE_CONFIG: SocialShareConfig = {
   appName: SITE_NAME,
   appUrl: SITE_URL,
-  appIcon: '/favicon.ico',
+  appIcon: '/api/mark/head?s=40',
   hashtags: 'Sellular,SaaS,IndieHacker',
   messageEndpoint: null,
   taglines: TAGLINES,

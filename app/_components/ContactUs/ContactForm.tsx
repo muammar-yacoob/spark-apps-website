@@ -58,7 +58,7 @@ export function ContactForm({
   subtitle = 'We typically reply within 24 hours.',
   appName,
   appTagline,
-  appIcon = '/favicon.ico',
+  appIcon = '/api/mark/head?s=72',
   homeUrl = '/',
   privacyUrl = '/privacy',
   termsUrl = '/terms',
