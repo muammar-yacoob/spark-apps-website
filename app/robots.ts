@@ -37,7 +37,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: ['/', '/privacy', '/terms', '/contact', '/llms.txt', '/llms-full.txt'],
+        // /api/mark/ is the favicon; search engines only show one they may crawl.
+        allow: ['/', '/privacy', '/terms', '/contact', '/llms.txt', '/llms-full.txt', '/api/mark/'],
         disallow: DISALLOW,
       },
       ...AI_AGENTS.map((userAgent) => ({ userAgent, allow: '/', disallow: DISALLOW })),
