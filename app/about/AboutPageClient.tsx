@@ -24,8 +24,8 @@ export function AboutPageClient() {
               <ArrowLeft className="w-4 h-4" />
             </Link>
             <Link href="/" className="flex items-center gap-2">
-              {/* biome-ignore lint/performance/noImgElement: static favicon fallback rendered at a fixed small size; not worth a next/image wrapper. */}
-              <img src="/favicon.ico" alt="" width={22} height={22} className="rounded" />
+              {/* biome-ignore lint/performance/noImgElement: seasonal brand mark rendered at a fixed small size; not worth a next/image wrapper. */}
+              <img src="/api/mark/head?s=44" alt="" width={22} height={22} className="rounded" />
               <span className="text-sm font-semibold text-white">{SITE_NAME}</span>
             </Link>
           </div>

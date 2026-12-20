@@ -12,13 +12,15 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: '#030712',
     orientation: 'portrait',
     icons: [
+      // The seasonal route, so the installed-app icon wears the same hat as the
+      // tab. See lib/mascot-mark.ts.
       {
-        src: '/favicon.ico',
+        src: '/api/mark/head?s=48',
         sizes: '48x48',
-        type: 'image/x-icon',
+        type: 'image/png',
       },
       {
-        src: '/favicon.png',
+        src: '/api/mark/head?s=512',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'any',
