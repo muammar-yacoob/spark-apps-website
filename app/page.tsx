@@ -55,7 +55,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="h-screen bg-gray-950 text-gray-100 flex flex-col overflow-hidden">
+    <div className="h-dvh bg-gray-950 text-gray-100 flex flex-col overflow-hidden">
       <BgParticles />
       <BgShootingStars />
 
