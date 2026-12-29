@@ -58,14 +58,6 @@ export const ROUTE_ITEMS: QuickSearchItem[] = [
 		hint: "/apps/bumboo/privacy",
 	},
 	{
-		id: "apps-calendify-privacy",
-		title: "Privacy",
-		href: "/apps/calendify/privacy",
-		group: "Apps · Calendify",
-		keywords: ["apps", "calendify"],
-		hint: "/apps/calendify/privacy",
-	},
-	{
 		id: "apps-gonogo-privacy",
 		title: "Privacy",
 		href: "/apps/gonogo/privacy",

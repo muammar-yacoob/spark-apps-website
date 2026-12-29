@@ -31,6 +31,8 @@ const SOURCE_DIRS = ['app', 'components', 'lib', 'src'];
 /** Pages the palette is right to leave out, and the reason it is right. */
 const UNLISTED: Record<string, string> = {
   '/error': 'Next.js error boundary, reached by failing, not by navigating',
+  '/apps/calendify/privacy':
+    'Calendify left the Chrome Web Store; the policy stays up for people who still have it installed',
 };
 
 interface Routes {

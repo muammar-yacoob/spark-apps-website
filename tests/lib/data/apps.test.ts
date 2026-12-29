@@ -6,6 +6,7 @@ import {
   hasPublicDestination,
   isChromeExtension,
   isOpenSource,
+  type SparkApp,
   sparkApps,
 } from '../../../lib/data/apps';
 
@@ -49,10 +50,17 @@ describe('app catalogue', () => {
   });
 
   it('falls back to an on-site privacy page only when there is nothing else', () => {
-    const minutely = getApp('minutely');
-    if (!minutely) throw new Error('minutely missing from the catalogue');
-    expect(minutely.links.every((l) => l.url.startsWith('/'))).toBe(true);
-    expect(appHomepage(minutely)).toBe('/apps/minutely/privacy');
+    const privacyOnly: SparkApp = {
+      id: 'unlisted',
+      name: 'Unlisted',
+      tagline: '',
+      description: '',
+      icon: '',
+      tags: [],
+      links: [{ label: 'Privacy', url: '/apps/unlisted/privacy', type: 'website' }],
+    };
+    expect(appHomepage(privacyOnly)).toBe('/apps/unlisted/privacy');
+    expect(hasPublicDestination(privacyOnly)).toBe(true);
   });
 
   it('keeps bare deployment URLs off the homepage slot', () => {
@@ -69,7 +77,7 @@ describe('app catalogue', () => {
       textpert: true, // store listing only
       quickpeek: true, // npm only
       'clipboard-image-terminal': true, // npm + public repo
-      minutely: true, // a privacy page on this site
+      minutely: true, // store listing + a privacy page on this site
       'chat-faker': false, // bare *.vercel.app
       flexcel: false, // bare *.vercel.app
       klean: false, // no links at all
@@ -97,14 +105,23 @@ describe('app catalogue', () => {
     }
   });
 
-  it('groups an extension by its tag, with or without a store link', () => {
+  it('groups an extension by its tag', () => {
     const extensions = sparkApps.filter(isChromeExtension).map((a) => a.id);
-    // Minutely ships before its store URL does; the tag is what groups it.
     expect(extensions).toContain('minutely');
     expect(extensions).toContain('screenful');
     expect(extensions).not.toContain('still-applying'); // bundles one, is not one
     for (const id of extensions) {
       expect(getApp(id)?.tags).toContain('Chrome Extension');
+    }
+  });
+
+  it('links every extension to its Chrome Web Store listing', () => {
+    // An extension with no listing cannot be installed, so it does not belong
+    // on the site. Calendify was dropped for this once its listing went away.
+    for (const app of sparkApps.filter(isChromeExtension)) {
+      expect(app.links.find((l) => l.type === 'chrome')?.url ?? '', app.id).toMatch(
+        /^https:\/\/chromewebstore\.google\.com\/detail\/(?:[\w-]+\/)?[a-p]{32}$/
+      );
     }
   });
 

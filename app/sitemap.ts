@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const privacy: MetadataRoute.Sitemap = [
     'botornot',
     'bumboo',
-    'calendify',
     'minutely',
     'pitchplease',
     'screenful',

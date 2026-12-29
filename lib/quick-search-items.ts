@@ -98,13 +98,6 @@ const OVERRIDES: QuickSearchOverride[] = [
     keywords: ['botornot', 'app privacy', 'gdpr', 'data', 'store listing'],
   },
   {
-    href: '/apps/calendify/privacy',
-    id: 'privacy-calendify',
-    title: 'Calendify Privacy Policy',
-    group: 'Legal',
-    keywords: ['calendify', 'app privacy', 'gdpr', 'data', 'store listing'],
-  },
-  {
     href: '/apps/textpert/privacy',
     id: 'privacy-textpert',
     title: 'TextPert Privacy Policy',
@@ -117,7 +110,6 @@ const PAGES: QuickSearchItem[] = mergeQuickSearchItems(ROUTE_ITEMS, OVERRIDES);
 
 /** Extra aliases per app id, for vocabulary the tags and tagline miss. */
 const APP_ALIASES: Record<string, string[]> = {
-  calendify: ['calendar', 'google calendar', 'event', 'schedule', 'ics'],
   sparkstack: ['boilerplate', 'template', 'saas kit'],
   sparkmobile: ['expo', 'react native', 'ios', 'android'],
   sellular: ['seo', 'directory', 'visibility', 'marketing'],

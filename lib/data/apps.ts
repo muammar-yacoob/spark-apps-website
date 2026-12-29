@@ -177,7 +177,14 @@ export const sparkApps: SparkApp[] = [
       'Live transcript in a side panel, then AI minutes with action items and dates. Zoom, Teams and Meet, in the browser. Chrome extension.',
     icon: '/imgs/apps/minutely.png',
     tags: ['Chrome Extension', 'AI', 'Communication'],
-    links: [{ label: 'Privacy', url: '/apps/minutely/privacy', type: 'website' }],
+    links: [
+      {
+        label: 'Chrome',
+        url: 'https://chromewebstore.google.com/detail/minutely/pfdhikneikdlfnnmfmhdeokpeimaplfi',
+        type: 'chrome',
+      },
+      { label: 'Privacy', url: '/apps/minutely/privacy', type: 'website' },
+    ],
   },
   {
     id: 'screenful',
@@ -210,23 +217,6 @@ export const sparkApps: SparkApp[] = [
         type: 'chrome',
       },
       { label: 'Privacy', url: '/apps/textpert/privacy', type: 'website' },
-    ],
-  },
-  {
-    // The Chrome Web Store listing (jphgemnlnggiimgclghleogeiigpchji) serves an
-    // empty page as of 2026-12-17, so the card links to the repo until it is
-    // live again. Re-add the Chrome link once the listing shows the extension.
-    id: 'calendify',
-    demoVideo: 'DnWywDT0na8',
-    name: 'Calendify',
-    tagline: 'Pages Into Calendar Events',
-    description:
-      'Highlight an event on any page and get a prefilled Google Calendar entry: date, time, venue and joining link. Chrome extension.',
-    icon: '/imgs/apps/calendify.png',
-    tags: ['Chrome Extension', 'Tools'],
-    links: [
-      { label: 'GitHub', url: 'https://github.com/muammar-yacoob/Calendify', type: 'github' },
-      { label: 'Privacy', url: '/apps/calendify/privacy', type: 'website' },
     ],
   },
   {
@@ -483,7 +473,7 @@ export function isOpenSource(app: SparkApp): boolean {
  * Groups with the extensions on the landing page.
  *
  * Keyed on the tag, not on a `chrome` link: an extension is an extension from
- * the moment it ships, and Minutely is listed here before its store URL is.
+ * the moment it ships, which can be before its store URL is known.
  */
 export function isChromeExtension(app: SparkApp): boolean {
   return app.tags.includes('Chrome Extension');
