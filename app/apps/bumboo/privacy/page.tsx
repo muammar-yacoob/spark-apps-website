@@ -6,7 +6,7 @@ import { LegalPageFooter } from '@/app/_components/layout/LegalPageFooter';
 export const metadata: Metadata = {
   title: 'BumBoo: Privacy Policy',
   description:
-    'Privacy policy for BumBoo, the used-vehicle history Chrome extension. Plates are read on your machine; identifiers go only to the public register of the country they belong to.',
+    'Privacy policy for BumBoo, the used-vehicle history Chrome extension. Plates are read on your machine and checked against the public register of the country they belong to.',
   alternates: { canonical: '/apps/bumboo/privacy' },
 };
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
  * Mirrors PRIVACY.md in the bumboo repo. Change both together, the store
  * listing points here, and the file ships beside the extension.
  */
-const LAST_UPDATED = '31 August 2026';
+const LAST_UPDATED = '30 December 2026';
 
 export default function BumbooPrivacyPolicy() {
   return (
@@ -45,13 +45,14 @@ export default function BumbooPrivacyPolicy() {
                 link&rdquo; on the link itself.
               </p>
               <p className="mt-2">
-                Nothing is sent to the developer, who receives no data from the extension at all.
-                Plate reading happens on your machine, and the identifier you are checking goes only
-                to the public register for the country it belongs to: GOV.UK for a British
-                registration, RDW for a Dutch kenteken, NHTSA for a VIN. Nowhere else.
+                Plate reading happens on your machine, and the identifier you are checking goes to
+                the public register for the country it belongs to: GOV.UK for a British
+                registration, RDW for a Dutch kenteken, NHTSA for a VIN. The two exceptions, both
+                from version 0.4.0, are the AI verdict and its subscription check, described below.
+                Nothing else reaches the developer.
               </p>
               <p className="mt-2">
-                One feature reaches a third party, and only when you press it. The locate button
+                The locate button reaches a third party, and only when you press it. The button
                 beside the postcode field asks your browser where you are and sends those
                 coordinates to <code>postcodes.io</code> (a free public service over Ordnance
                 Survey&rsquo;s open postcode data) to get the nearest postcode, so a vehicle search
@@ -60,11 +61,41 @@ export default function BumbooPrivacyPolicy() {
                 twice. Nothing happens on install, on startup, or on opening the popup, and you can
                 always just type the postcode instead.
               </p>
-              <p className="mt-2">
-                An AI verdict feature exists in the code and is switched off: the build carries no
-                key for it and does not request the permissions it would need. If a release turns it
-                on, this policy and the permissions it asks for will both say so before it does.
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-semibold text-white mb-4">
+                AI Verdict (Version 0.4.0 and Later)
+              </h2>
+              <p>
+                The AI verdict is a Pro feature that puts your shortlist&rsquo;s scores into words.
+                It is written only when you press &ldquo;Draft a verdict&rdquo;.
               </p>
+              <ul className="space-y-3 mt-4">
+                <li>
+                  <strong className="text-white">What it reads.</strong> The vehicles on your
+                  shortlist: make, model, registration, advertised price, mileage, MOT status,
+                  failed tests and the reasons for each score.
+                </li>
+                <li>
+                  <strong className="text-white">Where that goes.</strong> By default it is written
+                  by Chrome&rsquo;s built-in model on your own computer, and nothing is sent. If the
+                  extension holds a Gemini API key of yours, those details go straight from your
+                  browser to Google&rsquo;s Gemini API (
+                  <code>generativelanguage.googleapis.com</code>) under your account and
+                  Google&rsquo;s terms. Google&rsquo;s free tier may use submitted content to
+                  improve its models. It never passes through a server of ours.
+                </li>
+                <li>
+                  <strong className="text-white">The subscription check.</strong> To tell whether
+                  you have Pro, BumBoo reads the email of the Google account signed in to Chrome and
+                  sends it, with the app name <code>bumboo</code>, to our billing service (
+                  <code>sparkpay.dev</code>). This happens when you open the popup with at least one
+                  vehicle on your shortlist, whether or not you use the verdict, and the answer is
+                  kept for five minutes before it asks again. The email is used to check your plan,
+                  not for marketing. With an empty shortlist it is neither read nor sent.
+                </li>
+              </ul>
             </section>
 
             <section>
@@ -81,7 +112,8 @@ export default function BumbooPrivacyPolicy() {
                   <strong className="text-white">Advert details.</strong> Make, model, colour, fuel
                   type, year and mileage are read from the page you are already viewing, and used
                   only to check that the MOT record found actually belongs to the advertised
-                  vehicle. They never leave your browser.
+                  vehicle. They stay in your browser, except for the shortlist details described
+                  under AI verdict.
                 </li>
                 <li>
                   <strong className="text-white">
@@ -156,6 +188,24 @@ export default function BumbooPrivacyPolicy() {
                         only when you press the locate button, to return the nearest postcode
                       </td>
                     </tr>
+                    <tr className="border-b border-gray-900">
+                      <td className="py-2 pr-4">
+                        <code>sparkpay.dev</code>
+                      </td>
+                      <td className="py-2 pr-4">
+                        your Chrome profile&rsquo;s email and the app name
+                      </td>
+                      <td className="py-2">to check whether you have Pro (0.4.0 and later)</td>
+                    </tr>
+                    <tr className="border-b border-gray-900">
+                      <td className="py-2 pr-4">
+                        <code>generativelanguage.googleapis.com</code>
+                      </td>
+                      <td className="py-2 pr-4">your shortlist&rsquo;s details</td>
+                      <td className="py-2">
+                        to write an AI verdict, only with your own Gemini API key (0.4.0 and later)
+                      </td>
+                    </tr>
                     <tr>
                       <td className="py-2 pr-4">an insurer or comparison site</td>
                       <td className="py-2 pr-4">
@@ -168,9 +218,7 @@ export default function BumbooPrivacyPolicy() {
                   </tbody>
                 </table>
               </div>
-              <p className="mt-4">
-                Nothing is sent anywhere else. In particular, nothing is sent to the developer.
-              </p>
+              <p className="mt-4">Nothing is sent anywhere else.</p>
               <p className="mt-2">
                 The insurance row above those links is worked out entirely on your machine, from
                 what the advert already says. Nothing is asked of anyone to produce it, which is
@@ -195,11 +243,15 @@ export default function BumbooPrivacyPolicy() {
               <ul className="list-disc list-inside space-y-2 ml-4 mt-2">
                 <li>MOT lookup results, cached for 7 days to avoid repeat requests</li>
                 <li>your shortlist, and the search postcode, radius and budget you last used</li>
+                <li>
+                  from 0.4.0, your Chrome profile&rsquo;s email, whether you have Pro, and a Gemini
+                  API key if you have added one
+                </li>
               </ul>
               <p className="mt-4">
                 Cached lookups are clearable from the settings page, and the shortlist from the
-                popup. Removing the extension deletes all of it. Nothing is stored in the cloud, and
-                nothing is synced between devices.
+                popup. Removing the extension deletes all of it. BumBoo stores none of this in the
+                cloud and syncs none of it between devices.
               </p>
             </section>
 
@@ -270,6 +322,24 @@ export default function BumbooPrivacyPolicy() {
                   </strong>{' '}
                   turn those coordinates into a postcode.
                 </li>
+                <li>
+                  <strong>
+                    <code>identity</code> and <code>identity.email</code> (0.4.0 and later):
+                  </strong>{' '}
+                  read your Chrome profile&rsquo;s email for the Pro check.
+                </li>
+                <li>
+                  <strong>
+                    Host access to <code>sparkpay.dev</code> (0.4.0 and later):
+                  </strong>{' '}
+                  check whether that email has Pro.
+                </li>
+                <li>
+                  <strong>
+                    Host access to <code>generativelanguage.googleapis.com</code> (0.4.0 and later):
+                  </strong>{' '}
+                  reach Gemini with your own API key.
+                </li>
               </ul>
             </section>
 
@@ -300,17 +370,18 @@ export default function BumbooPrivacyPolicy() {
               <h2 className="text-2xl font-semibold text-white mb-4">What We Do NOT Do</h2>
               <ul className="list-disc list-inside space-y-2 ml-4">
                 <li>No analytics, no tracking, no telemetry.</li>
-                <li>No accounts, no sign-in, no user profiles.</li>
-                <li>
-                  No selling, sharing, or sending of any data to the developer or anyone else.
-                </li>
+                <li>No sign-in, and no profile built from what you look at.</li>
+                <li>No selling of your data, and no sharing beyond what is listed above.</li>
                 <li>No ads, and no remotely hosted code.</li>
               </ul>
             </section>
 
             <section>
               <h2 className="text-2xl font-semibold text-white mb-4">Children</h2>
-              <p>BumBoo is not directed at children and collects no information from anyone.</p>
+              <p>
+                BumBoo is not directed at children and does not knowingly collect information from
+                them.
+              </p>
             </section>
 
             <section>
