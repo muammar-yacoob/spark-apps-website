@@ -120,9 +120,7 @@ export default function MakesYouMoneyPage() {
 
                     <div className="min-w-0 flex-1">
                       {/* The advice, quoted the way the videos give it. */}
-                      <h2 className="text-base font-semibold text-white">
-                        &ldquo;{advice}&rdquo;
-                      </h2>
+                      <h2 className="text-base font-semibold text-white">&ldquo;{advice}&rdquo;</h2>
 
                       {/* What breaks. */}
                       <p className="mt-2 text-sm text-gray-400 leading-relaxed">{breaks}</p>
@@ -154,7 +152,10 @@ export default function MakesYouMoneyPage() {
           <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 sm:p-8">
             <h2 className="text-lg font-semibold text-white">{PAGE_COPY.numbersHeading}</h2>
             {PAGE_COPY.numbers.map((paragraph) => (
-              <p key={paragraph.slice(0, 32)} className="mt-3 text-sm text-gray-400 leading-relaxed">
+              <p
+                key={paragraph.slice(0, 32)}
+                className="mt-3 text-sm text-gray-400 leading-relaxed"
+              >
                 {paragraph}
               </p>
             ))}

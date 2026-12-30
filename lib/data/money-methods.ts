@@ -149,8 +149,7 @@ export const moneyMethods: MoneyMethod[] = [
     appId: 'pitchplease',
     icon: Presentation,
     advice: 'Pitch for it.',
-    breaks:
-      'Clients, retainers, investors: the money sits behind a deck you keep not making.',
+    breaks: 'Clients, retainers, investors: the money sits behind a deck you keep not making.',
     fix: 'Pitch Please writes the deck so the ask actually gets made.',
     tagline: 'The deck that makes the ask.',
   },
