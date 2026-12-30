@@ -29,6 +29,25 @@ const OVERRIDES: QuickSearchOverride[] = [
     href: '/about',
     keywords: ['story', 'company', 'studio', 'mission', 'who we are'],
   },
+  /*
+   * Nobody searches for the page title here. They search for the method they
+   * watched a video about, so the methods themselves are the keywords.
+   */
+  {
+    href: '/makes-you-money',
+    keywords: [
+      'money',
+      'make money',
+      'passive income',
+      'side hustle',
+      'monetise',
+      'get paid',
+      'ai money',
+      'faceless youtube',
+      'cold outreach',
+      'saas',
+    ],
+  },
   {
     href: '/contact',
     keywords: ['email', 'support', 'help', 'reach', 'message', 'feedback'],

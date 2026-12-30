@@ -27,6 +27,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base, lastModified: now, changeFrequency: 'weekly', priority: 1 },
     ...privacy,
     { url: `${base}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    /* The case for the catalogue as one toolkit rather than 17 separate tools.
+       A real page of ours and the one we want found, so it is crawled at the
+       same weight as the landing page's own sections. */
+    {
+      url: `${base}/makes-you-money`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
     /* The games and game-dev back-catalogue, which had its own domain until
        spark-games.co.uk was retired. Real pages of ours, so they are crawled
        here; the individual products still live on third-party storefronts and
