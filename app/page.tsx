@@ -72,6 +72,12 @@ export default function Home() {
               placeholder="Search pages and apps..."
               trigger={(open) => <QuickSearchTrigger onClick={open} />}
             />
+            <Link
+              href="/makes-you-money"
+              className="hidden sm:inline hover:text-white transition-colors"
+            >
+              Makes You Money
+            </Link>
             <Link href="/about" className="hidden sm:inline hover:text-white transition-colors">
               About
             </Link>
@@ -227,6 +233,10 @@ export default function Home() {
         <footer className="border-t border-gray-800 py-6">
           <div className="max-w-5xl mx-auto px-6">
             <div className="flex items-center justify-center gap-6 text-sm text-gray-500">
+              <Link href="/makes-you-money" className="hover:text-gray-400 transition-colors">
+                Makes You Money
+              </Link>
+              <span>·</span>
               <Link href="/about" className="hover:text-gray-400 transition-colors">
                 About
               </Link>
