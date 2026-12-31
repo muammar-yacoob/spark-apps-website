@@ -4,9 +4,7 @@ import {
   Clapperboard,
   CreditCard,
   Mail,
-  Megaphone,
   MonitorPlay,
-  Presentation,
   Search,
   Share2,
 } from 'lucide-react';
@@ -21,7 +19,7 @@ import { getApp, primaryLink, type SparkApp } from '@/lib/data/apps';
  * here on its own.
  *
  * ============================================================================
- * COPY SLOT. Every string a visitor reads lives in this file: the nine rows
+ * COPY SLOT. Every string a visitor reads lives in this file: the seven rows
  * below and PAGE_COPY underneath them. Nothing is written into the page
  * component, so a copy pass is a text edit here and never a rebuild.
  *
@@ -56,13 +54,16 @@ export interface MoneyMethod {
 }
 
 /**
- * Nine apps, in this order, on purpose.
+ * Seven apps, in this order, on purpose.
  *
- * Eight of the catalogue's entries were cut from this page deliberately (Bot
- * or Not, Secret Xmas, Still Applying, TextPert, Spark Brain, SparkStack,
- * SparkMobile, the SparkPay source product). This list is hand-ordered rather
- * than derived from sparkApps, so do not "fix" it by mapping the full
- * catalogue: the cuts are the editorial decision.
+ * Catalogue entries were cut from this page deliberately (Bot or Not, Secret
+ * Xmas, Still Applying, TextPert, Spark Brain, SparkStack, SparkMobile, the
+ * SparkPay source product). Pitch Please and SparkAds came out on 31 Dec 2026
+ * because their rows claimed things the apps do not do (write a pitch deck;
+ * make an ad): a row goes back only with copy that matches the app's own entry
+ * in lib/data/apps.ts. This list is hand-ordered rather than derived from
+ * sparkApps, so do not "fix" it by mapping the full catalogue: the cuts are
+ * the editorial decision.
  */
 export const moneyMethods: MoneyMethod[] = [
   {
@@ -86,16 +87,6 @@ export const moneyMethods: MoneyMethod[] = [
     tagline: 'Post once, land on every platform.',
   },
   {
-    id: 'ai-video-ads',
-    appId: 'spark-ads',
-    icon: Megaphone,
-    advice: 'Sell AI video ads to local businesses for a monthly retainer.',
-    breaks:
-      'The pitch works. Then they ask to see an ad, and you have nothing to show, so there is no retainer.',
-    fix: 'SparkAds makes the ad they asked to see, before you have a client.',
-    tagline: 'Show the ad before you have the client.',
-  },
-  {
     id: 'charge-monthly',
     appId: 'spark-stripe',
     icon: CreditCard,
@@ -112,7 +103,7 @@ export const moneyMethods: MoneyMethod[] = [
     advice: 'Record a demo.',
     breaks:
       'Nobody buys what they cannot see, and your screen recording has a cursor wandering around for forty seconds.',
-    fix: 'Quick Peek turns a raw screen recording into a demo someone will watch to the end.',
+    fix: 'Quick Peek records the demo for you, straight from your app, so nobody sits through a wandering cursor.',
     tagline: 'A demo people watch to the end.',
   },
   {
@@ -134,24 +125,6 @@ export const moneyMethods: MoneyMethod[] = [
       'Thirty-odd directories, each with a form, each wanting different screenshots and a different blurb. You do two.',
     fix: 'Sellular does the listings and keeps track of which ones are live.',
     tagline: 'Listed in thirty directories without doing thirty forms.',
-  },
-  {
-    /*
-     * ⚠ FLAGGED, do not publish this row without a decision. The copy says
-     * Pitch Please "writes the deck". lib/data/apps.ts describes Pitch Please
-     * as a dark-mode Chrome extension: "One click and any page goes pitch
-     * black. Dark mode for every website, with attitude." The name reads like
-     * a pitch-deck product and is not one, so as written this row claims a
-     * feature the app does not have. Either the row points at a different
-     * product, or the copy changes, or the row comes out.
-     */
-    id: 'pitch-for-it',
-    appId: 'pitchplease',
-    icon: Presentation,
-    advice: 'Pitch for it.',
-    breaks: 'Clients, retainers, investors: the money sits behind a deck you keep not making.',
-    fix: 'Pitch Please writes the deck so the ask actually gets made.',
-    tagline: 'The deck that makes the ask.',
   },
   {
     id: 'do-your-taxes',
@@ -189,7 +162,7 @@ export const PAGE_COPY = {
   headline: "AI can build the app. It still can't make anyone pay you.",
 
   standfirst:
-    'You watched the video, you built the thing, and nothing happened. That isn\u2019t your build. Every one of those videos teaches you to make something and get traffic to it, and then stops at the bit where money is supposed to come out. Nine small apps, one per gap.',
+    'You watched the video, you built the thing, and nothing happened. That isn\u2019t your build. Every one of those videos teaches you to make something and get traffic to it, and then stops at the bit where money is supposed to come out. Seven small apps, one per gap.',
 
   /** Pull quote under the standfirst, with its attribution. */
   quote:
@@ -201,14 +174,14 @@ export const PAGE_COPY = {
   /** The numbers block, above the final call to action. Bottom of page only. */
   numbersHeading: 'What this has actually made.',
   numbers: [
-    'These apps take payments. I should tell you what mine have taken. Across all of them, since the start: $144. Two paying customers. $24 a month right now, all of it from one app, Quick Peek. The other eight on this page have never had a paying customer. That figure is a floor, pulled from my own Stripe history today, and 21 of my customer rows are unverified so it may be a few pounds higher.',
+    'These apps take payments. I should tell you what mine have taken. Across all of them, since the start: $144. Two paying customers. $24 a month right now, all of it from one app, Quick Peek. The other six on this page have never had a paying customer. That figure is a floor, pulled from my own Stripe history today, and 21 of my customer rows are unverified so it may be a few pounds higher.',
     'I\u2019m not showing you that to be humble. I\u2019m showing you because every page like this one quotes a number you cannot check, and you already know that. Mine is small, it is real, and the plumbing that collected it is the thing being sold.',
   ],
 
   /** One ask. */
   closing:
-    'Pick the one you\u2019re stuck on. Nine apps, each free to try. If you\u2019ve built the thing already, start with SparkPay, because that\u2019s the gap.',
-  ctaLabel: 'Browse the nine',
+    'Pick the one you\u2019re stuck on. Seven apps, each free to try. If you\u2019ve built the thing already, start with SparkPay, because that\u2019s the gap.',
+  ctaLabel: 'Browse the seven',
 } as const;
 
 /** A method row joined to its catalogue entry, ready to render. */

@@ -14,7 +14,7 @@ import { PAGE_COPY, resolvedMoneyMethods } from '@/lib/data/money-methods';
  * to ship as client JavaScript.
  *
  * COPY: not one sentence a visitor reads is written into this file. All of it
- * comes from PAGE_COPY and the nine rows in lib/data/money-methods.ts, so a
+ * comes from PAGE_COPY and the seven rows in lib/data/money-methods.ts, so a
  * copy pass is a text edit in that one file.
  *
  * CHROME: promo bar and header both sit outside the scroll box, the page is
@@ -25,7 +25,7 @@ import { PAGE_COPY, resolvedMoneyMethods } from '@/lib/data/money-methods';
 export const metadata: Metadata = {
   title: "AI can build the app. It still can't make anyone pay you.",
   description:
-    'Every AI money method stops at the point where the money is supposed to arrive. Nine small apps, one per gap.',
+    'Every AI money method stops at the point where the money is supposed to arrive. Seven small apps, one per gap.',
   alternates: { canonical: '/makes-you-money' },
 };
 
@@ -101,8 +101,8 @@ export default function MakesYouMoneyPage() {
           <p className="mt-5 text-sm text-gray-400 leading-relaxed">{PAGE_COPY.quoteFollowUp}</p>
         </section>
 
-        {/* The nine. Hand-ordered in lib/data/money-methods.ts, not derived
-            from the catalogue: eight apps are cut on purpose. */}
+        {/* The seven. Hand-ordered in lib/data/money-methods.ts, not derived
+            from the catalogue: the rest are cut on purpose. */}
         <section className="max-w-3xl w-full mx-auto px-6 pb-4 animate-fade-in animation-delay-400">
           <ul className="space-y-3">
             {methods.map(({ id, icon: Icon, advice, breaks, fix, tagline, app, href }) => (
